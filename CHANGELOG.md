@@ -7,7 +7,6 @@
 * Updates the Diagnostic Info feature to have level based control, still disabled by default. It reports remote configuration failures, event delivery errors and Session Replay activity.
 * The sensor now starts when browser storage is blocked or its saved configuration is corrupted. Previously the SDK could fail to load.
 * Sampling for new devices now uses the client ID, consistent with the Android and Roku sensors. Devices that already have a stored sampling value keep it.
-* When using Cohort Replay with DPI SDK v2.2.0 or later, use Replay v1.0.4 or later.
 
 ## 2.3.1 (07/Sep/2026)
 * Shadow DOM form tracking: Form fields inside open shadow roots (for example Salesforce LWC) now emit the same form lifecycle events as light-DOM forms — field blur, change, submit, and validation. Closed shadow roots stay out of reach. On by default; disable via remote configuration (`formcc.trackShadowDom: false`) if not needed.
