@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.2 (17/Dec/2026)
+* Repeated cleanup and reinitialization no longer accumulate event listeners or performance observers. Reinitializing the tracker no longer causes duplicate Web Vitals reports.
+* Fixed an error that could occur on navigation after cleanup when value probes were enabled.
+* `cleanup()` now attempts to send events that were queued before cleanup. A second call to `convivaAppTracker()` without cleanup returns the existing tracker and logs a warning.
+* Updates the Diagnostic Info feature to have level based control, still disabled by default. It reports remote configuration failures, event delivery errors and Session Replay activity.
+* The sensor now starts when browser storage is blocked or its saved configuration is corrupted. Previously the SDK could fail to load.
+* Sampling for new devices now uses the client ID, consistent with the Android and Roku sensors. Devices that already have a stored sampling value keep it.
+
 ## 2.3.1 (07/Sep/2026)
 * Shadow DOM form tracking: Form fields inside open shadow roots (for example Salesforce LWC) now emit the same form lifecycle events as light-DOM forms — field blur, change, submit, and validation. Closed shadow roots stay out of reach. On by default; disable via remote configuration (`formcc.trackShadowDom: false`) if not needed.
 * Fix: Leaving a form field by moving focus out of the window no longer emits a second `conviva_form_field_blur` when focus later returns to another field.
